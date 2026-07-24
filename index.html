@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eleição Brasil 2026</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="urna_som.wav" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-brand">
+        <div class="header-icon">🇧🇷</div>
+        <span class="header-title">Eleição Brasil 2026</span>
+      </div>
+      <div class="header-right">
+        <div class="cronometro-header" id="cronometro-header">
+          <span class="cronometro-icon" id="cronometro-icon">🕐</span>
+          <span class="cronometro-tempo" id="cronometro-header-tempo">30:00</span>
+        </div>
+        <nav class="header-nav">
+          <a href="#inicio">Início</a>
+          <a href="#candidatos">Candidatos</a>
+          <a href="#resultado">Resultado</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero" id="inicio">
+    <div class="hero-pattern"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span>🛡️</span> Plataforma Oficial de Votação
+      </div>
+      <h1 class="hero-title" id="hero-title">Escolha seu candidato</h1>
+      <p class="hero-subtitle" id="hero-subtitle">Sistema de votação online — transparente, seguro e em tempo real</p>
+
+      <div class="cronometro-grande" id="cronometro-grande">
+        <div class="cronometro-label"><span>🕐</span> Tempo restante</div>
+        <span class="cronometro-numero" id="cronometro-tempo">30:00</span>
+      </div>
+
+      <div class="banner-encerrada" id="banner-encerrada" style="display:none;">
+        <span>🔒</span> Votação Bloqueada
+      </div>
+
+      <div class="hero-buttons">
+        <button class="btn-votar-agora" id="btn-votar-agora" onclick="scrollTo('#candidatos')">Votar agora</button>
+        <button class="btn-compartilhar" onclick="compartilharLink()">📤 Compartilhar</button>
+        <button class="btn-resultado" onclick="scrollTo('#resultado')">Ver resultados</button>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num">5</div>
+          <div class="hero-stat-label">Candidatos</div>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <div class="hero-stat-num" id="total-votos-hero">0</div>
+          <div class="hero-stat-label">Votos totais</div>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">Local</div>
+          <div class="hero-stat-label">Armazenamento</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== STATS STRIP ========== -->
+  <div class="stats-strip">
+    <div class="stats-item">👥 Cidadãos participando</div>
+    <div class="stats-item">🗳️ Votos ilimitados</div>
+    <div class="stats-item">📊 Resultados em tempo real</div>
+  </div>
+
+  <!-- ========== CANDIDATOS ========== -->
+  <section class="candidatos-section" id="candidatos">
+    <div class="section-header">
+      <span class="section-badge">CONHEÇA OS CANDIDATOS</span>
+      <h2 class="section-title">Candidatos</h2>
+      <p class="section-subtitle">Confira as propostas e escolha aquele que melhor representa seus ideais</p>
+    </div>
+
+    <div class="banner-alerta" id="banner-alerta" style="display:none;">
+      <span class="banner-alerta-icon">⚠️</span>
+      <div>
+        <p class="banner-alerta-titulo">Eleição Encerrada</p>
+        <p class="banner-alerta-texto">O tempo de votação expirou. Confira os resultados abaixo.</p>
+      </div>
+    </div>
+
+    <div class="candidatos-grid">
+      <div class="candidato-card" id="card-joao">
+        <div class="card-faixa"></div>
+        <div class="card-body">
+          <div class="card-foto-wrapper">
+            <img src="img/joao.jpeg" alt="João Silva" class="card-foto" loading="lazy" decoding="async">
+            <div class="card-lock-overlay" id="lock-joao" style="display:none;">🔒</div>
+          </div>
+          <h3 class="card-nome">João Silva</h3>
+          <p class="card-partido">Partido Renovação</p>
+          <p class="card-descricao">João Silva atua há mais de 20 anos em projetos sociais e educação.</p>
+          <button class="card-btn-votar" id="btn-joao" onclick="votar('joao')">VOTAR</button>
+        </div>
+      </div>
+
+      <div class="candidato-card" id="card-maria">
+        <div class="card-faixa"></div>
+        <div class="card-body">
+          <div class="card-foto-wrapper">
+            <img src="img/mari costa.jpeg" alt="Maria Costa" class="card-foto" loading="lazy" decoding="async">
+            <div class="card-lock-overlay" id="lock-maria" style="display:none;">🔒</div>
+          </div>
+          <h3 class="card-nome">Maria Costa</h3>
+          <p class="card-partido">Partido União</p>
+          <p class="card-descricao">Maria Costa possui experiência em administração pública e saúde.</p>
+          <button class="card-btn-votar" id="btn-maria" onclick="votar('maria')">VOTAR</button>
+        </div>
+      </div>
+
+      <div class="candidato-card" id="card-pedro">
+        <div class="card-faixa"></div>
+        <div class="card-body">
+          <div class="card-foto-wrapper">
+            <img src="img/pedro.jpeg" alt="Pedro Alves" class="card-foto" loading="lazy" decoding="async">
+            <div class="card-lock-overlay" id="lock-pedro" style="display:none;">🔒</div>
+          </div>
+          <h3 class="card-nome">Pedro Alves</h3>
+          <p class="card-partido">Partido Futuro</p>
+          <p class="card-descricao">Pedro trabalha com inovação tecnológica e inclusão digital.</p>
+          <button class="card-btn-votar" id="btn-pedro" onclick="votar('pedro')">VOTAR</button>
+        </div>
+      </div>
+
+      <div class="candidato-card" id="card-ana">
+        <div class="card-faixa"></div>
+        <div class="card-body">
+          <div class="card-foto-wrapper">
+            <img src="img/ana.jpeg" alt="Ana Lima" class="card-foto" loading="lazy" decoding="async">
+            <div class="card-lock-overlay" id="lock-ana" style="display:none;">🔒</div>
+          </div>
+          <h3 class="card-nome">Ana Lima</h3>
+          <p class="card-partido">Partido Brasil</p>
+          <p class="card-descricao">Ana é defensora de projetos ambientais e educação.</p>
+          <button class="card-btn-votar" id="btn-ana" onclick="votar('ana')">VOTAR</button>
+        </div>
+      </div>
+
+      <div class="candidato-card" id="card-carlos">
+        <div class="card-faixa"></div>
+        <div class="card-body">
+          <div class="card-foto-wrapper">
+            <img src="img/carlos.jpeg" alt="Carlos Souza" class="card-foto" loading="lazy" decoding="async">
+            <div class="card-lock-overlay" id="lock-carlos" style="display:none;">🔒</div>
+          </div>
+          <h3 class="card-nome">Carlos Souza</h3>
+          <p class="card-partido">Partido Esperança</p>
+          <p class="card-descricao">Carlos possui atuação em segurança pública e infraestrutura.</p>
+          <button class="card-btn-votar" id="btn-carlos" onclick="votar('carlos')">VOTAR</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== RESULTADO ========== -->
+  <section class="resultado-section" id="resultado">
+    <div class="resultado-header">
+      <div class="resultado-header-left">
+        <span class="resultado-icon">📊</span>
+        <h2 id="resultado-titulo">Resultado Parcial</h2>
+      </div>
+      <div class="cronometro-resultado" id="cronometro-resultado">
+        <span>🕐</span>
+        <span id="cronometro-resultado-tempo">30:00</span>
+      </div>
+    </div>
+    <p class="resultado-subtitulo" id="resultado-subtitulo">Armazenamento local — sincronizado entre abas</p>
+
+    <div class="barras-container">
+      <div class="barra-item" id="barra-joao">
+        <div class="barra-header">
+          <span class="barra-nome">João Silva</span>
+          <span class="barra-lider-tag" id="lider-tag-joao" style="display:none;">Líder</span>
+          <span class="barra-votos" id="votos-joao">0 votos (0.0%)</span>
+        </div>
+        <div class="barra-track"><div class="barra-fill" id="barra-fill-joao" style="width:0%"></div></div>
+      </div>
+
+      <div class="barra-item" id="barra-maria">
+        <div class="barra-header">
+          <span class="barra-nome">Maria Costa</span>
+          <span class="barra-lider-tag" id="lider-tag-maria" style="display:none;">Líder</span>
+          <span class="barra-votos" id="votos-maria">0 votos (0.0%)</span>
+        </div>
+        <div class="barra-track"><div class="barra-fill" id="barra-fill-maria" style="width:0%"></div></div>
+      </div>
+
+      <div class="barra-item" id="barra-pedro">
+        <div class="barra-header">
+          <span class="barra-nome">Pedro Alves</span>
+          <span class="barra-lider-tag" id="lider-tag-pedro" style="display:none;">Líder</span>
+          <span class="barra-votos" id="votos-pedro">0 votos (0.0%)</span>
+        </div>
+        <div class="barra-track"><div class="barra-fill" id="barra-fill-pedro" style="width:0%"></div></div>
+      </div>
+
+      <div class="barra-item" id="barra-ana">
+        <div class="barra-header">
+          <span class="barra-nome">Ana Lima</span>
+          <span class="barra-lider-tag" id="lider-tag-ana" style="display:none;">Líder</span>
+          <span class="barra-votos" id="votos-ana">0 votos (0.0%)</span>
+        </div>
+        <div class="barra-track"><div class="barra-fill" id="barra-fill-ana" style="width:0%"></div></div>
+      </div>
+
+      <div class="barra-item" id="barra-carlos">
+        <div class="barra-header">
+          <span class="barra-nome">Carlos Souza</span>
+          <span class="barra-lider-tag" id="lider-tag-carlos" style="display:none;">Líder</span>
+          <span class="barra-votos" id="votos-carlos">0 votos (0.0%)</span>
+        </div>
+        <div class="barra-track"><div class="barra-fill" id="barra-fill-carlos" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <div class="lider-painel">
+      <span class="lider-trofeu">🏆</span>
+      <div id="lider-texto" class="lider-texto">Aguardando os primeiros votos...</div>
+    </div>
+
+    <div class="historico-container">
+      <h3 class="historico-titulo">Últimos Votos</h3>
+      <div class="historico-lista" id="historico-lista">
+        <p class="historico-vazio">Nenhum voto registrado ainda.</p>
+      </div>
+    </div>
+
+    <div class="controles">
+      <button class="controle-btn controle-encerrar" id="btn-encerrar" onclick="forcarEncerramento()">Encerrar eleição agora (teste)</button>
+      <button class="controle-btn" onclick="resetarEleicao()">Reiniciar eleição</button>
+      <button class="controle-btn controle-compartilhar" onclick="compartilharLink()">📤 Compartilhar</button>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <p>Desenvolvido por Dayane Cardozo Barbosa</p>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
