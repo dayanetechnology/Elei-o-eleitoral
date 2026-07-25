@@ -1,0 +1,1008 @@
+/* ============================================================
+   ELEIÇÃO BRASIL 2026 — ESTILOS
+   HTML + CSS puro — sem frameworks
+   ============================================================ */
+
+/* ===== PERFORMANCE ===== */
+.header, .hero-content, .candidatos-grid, .barra-fill {
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.candidatos-section, .resultado-section {
+  content-visibility: auto;
+}
+
+img[loading="lazy"] {
+  content-visibility: auto;
+}
+
+.barra-track {
+  contain: layout;
+}
+
+.candidato-card {
+  contain: layout style;
+}
+
+/* ===== RESET ===== */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --verde: #009739;
+  --verde-claro: #00c74d;
+  --amarelo: #ffdf00;
+  --azul: #002776;
+  --azul-medio: #003d99;
+  --azul-escuro: #001a4d;
+  --branco: #ffffff;
+  --cinza-claro: #f5f5f5;
+  --cinza: #999;
+  --vermelho: #dc2626;
+  --vermelho-claro: #f87171;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--cinza-claro);
+  color: #333;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ===== HEADER ===== */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  background: linear-gradient(90deg, var(--verde), var(--amarelo), var(--azul));
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 2rem;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.header-icon {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(4px);
+  font-size: 1.1rem;
+}
+
+.header-title {
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Cronômetro no header */
+.cronometro-header {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 9999px;
+  background: rgba(0,0,0,0.2);
+  border: 1px solid rgba(255,255,255,0.3);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: white;
+  transition: all 0.3s ease;
+}
+
+.cronometro-header.encerrada {
+  background: rgba(220,38,38,0.2);
+  border-color: var(--vermelho);
+  color: var(--vermelho);
+}
+
+.cronometro-icon {
+  font-size: 0.8rem;
+}
+
+.cronometro-tempo {
+  color: #00c74d;
+  font-family: monospace;
+  font-size: 1rem;
+}
+
+.header-nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.header-nav a {
+  color: rgba(255,255,255,0.9);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+.header-nav a:hover {
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .header-nav { display: none; }
+  .header-inner { padding: 0.6rem 1rem; }
+  .header-title { font-size: 0.9rem; }
+}
+
+/* ===== HERO ===== */
+.hero {
+  position: relative;
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(0,39,118,0.85), rgba(0,151,57,0.75)),
+              url('img/brasil.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.hero-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.04;
+  background-image:
+    repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(255,223,0,0.3) 35px, rgba(255,223,0,0.3) 36px),
+    repeating-linear-gradient(-45deg, transparent, transparent 35px, rgba(255,223,0,0.3) 35px, rgba(255,223,0,0.3) 36px);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 10;
+  padding: 2rem 1.5rem;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1rem;
+  border-radius: 9999px;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255,255,255,0.2);
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+  animation: fadeInDown 0.6s ease-out;
+}
+
+.hero-title {
+  font-size: 2.8rem;
+  font-weight: 900;
+  margin-bottom: 0.8rem;
+  line-height: 1.15;
+  animation: fadeInUp 0.6s ease-out 0.15s both;
+}
+
+.hero-subtitle {
+  font-size: 1.15rem;
+  font-weight: 300;
+  color: rgba(255,255,255,0.85);
+  max-width: 600px;
+  margin: 0 auto;
+  animation: fadeInUp 0.6s ease-out 0.25s both;
+}
+
+@media (min-width: 768px) {
+  .hero-title { font-size: 3.8rem; }
+  .hero-subtitle { font-size: 1.4rem; }
+}
+
+/* Cronômetro grande */
+.cronometro-grande {
+  margin-top: 2rem;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem 2rem;
+  border-radius: 1rem;
+  border: 2px solid var(--verde);
+  background: rgba(0,0,0,0.2);
+  animation: fadeInScale 0.6s ease-out 0.4s both;
+  transition: border-color 0.3s, background 0.3s;
+}
+
+.cronometro-grande.vermelho {
+  border-color: var(--vermelho);
+  background: rgba(220,38,38,0.15);
+}
+
+.cronometro-grande.amarelo {
+  border-color: var(--amarelo);
+}
+
+.cronometro-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 0.3rem;
+}
+
+.cronometro-numero {
+  font-size: 2.8rem;
+  font-weight: 900;
+  font-family: monospace;
+  color: var(--verde);
+  letter-spacing: 0.05em;
+  transition: color 0.3s;
+}
+
+.cronometro-numero.vermelho { color: var(--vermelho); }
+.cronometro-numero.amarelo { color: var(--amarelo); }
+
+@media (min-width: 768px) {
+  .cronometro-numero { font-size: 3.5rem; }
+}
+
+/* Banner encerrada */
+.banner-encerrada {
+  margin-top: 2rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.8rem 1.5rem;
+  border-radius: 9999px;
+  background: rgba(220,38,38,0.2);
+  border: 2px solid var(--vermelho-claro);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fca5a5;
+  animation: fadeInUp 0.5s ease-out;
+}
+
+/* Botões hero */
+.hero-buttons {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  animation: fadeInUp 0.6s ease-out 0.35s both;
+}
+
+@media (min-width: 640px) {
+  .hero-buttons { flex-direction: row; }
+}
+
+.btn-votar-agora {
+  padding: 1rem 2.5rem;
+  border-radius: 9999px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: white;
+  background: linear-gradient(135deg, var(--verde), var(--verde-claro));
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 8px 30px rgba(0,151,57,0.3);
+  transition: all 0.3s ease;
+}
+
+.btn-votar-agora:hover:not(:disabled) {
+  transform: scale(1.05);
+  box-shadow: 0 12px 40px rgba(0,151,57,0.4);
+}
+
+.btn-votar-agora:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn-votar-agora:disabled {
+  background: #666;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.btn-resultado {
+  padding: 0.75rem 2rem;
+  border-radius: 9999px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.9);
+  background: transparent;
+  border: 2px solid rgba(255,255,255,0.4);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-resultado:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+/* Stats hero */
+.hero-stats {
+  margin-top: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  animation: fadeIn 0.6s ease-out 0.5s both;
+}
+
+@media (min-width: 768px) {
+  .hero-stats { gap: 3rem; }
+}
+
+.hero-stat {
+  text-align: center;
+}
+
+.hero-stat-num {
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: var(--amarelo);
+}
+
+@media (min-width: 768px) {
+  .hero-stat-num { font-size: 1.8rem; }
+}
+
+.hero-stat-label {
+  font-size: 0.65rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(255,255,255,0.6);
+}
+
+.hero-stat-divider {
+  width: 1px;
+  height: 2.5rem;
+  background: rgba(255,255,255,0.2);
+}
+
+/* ===== STATS STRIP ===== */
+.stats-strip {
+  width: 100%;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  background: linear-gradient(90deg, var(--azul), var(--azul-medio));
+  color: rgba(255,255,255,0.8);
+  font-size: 0.85rem;
+}
+
+@media (min-width: 768px) {
+  .stats-strip { gap: 3rem; }
+}
+
+.stats-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* ===== CANDIDATOS ===== */
+.candidatos-section {
+  width: 95%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3rem 0;
+}
+
+@media (min-width: 768px) {
+  .candidatos-section { padding: 4rem 0; }
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.section-badge {
+  display: inline-block;
+  padding: 0.3rem 1rem;
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--verde);
+  background: rgba(0,151,57,0.1);
+  margin-bottom: 0.6rem;
+}
+
+.section-title {
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--azul);
+}
+
+@media (min-width: 768px) {
+  .section-title { font-size: 2.5rem; }
+}
+
+.section-subtitle {
+  margin-top: 0.5rem;
+  color: #666;
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Banner alerta */
+.banner-alerta {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  justify-content: center;
+  padding: 1rem 1.5rem;
+  border-radius: 1rem;
+  background: #fef2f2;
+  border: 2px solid #fecaca;
+  margin-bottom: 2rem;
+}
+
+.banner-alerta-icon {
+  font-size: 1.5rem;
+}
+
+.banner-alerta-titulo {
+  font-weight: 700;
+  color: #b91c1c;
+  font-size: 1.1rem;
+}
+
+.banner-alerta-texto {
+  color: #dc2626;
+  font-size: 0.85rem;
+}
+
+/* Grid de candidatos */
+.candidatos-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .candidatos-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1024px) {
+  .candidatos-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Card de candidato */
+.candidato-card {
+  position: relative;
+  background: white;
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.candidato-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+}
+
+.candidato-card.votado {
+  outline: 2px solid var(--verde);
+}
+
+.candidato-card.encerrado {
+  opacity: 0.75;
+}
+
+.card-faixa {
+  height: 6px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--verde), var(--amarelo), var(--azul));
+}
+
+.card-body {
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.card-foto-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.card-foto {
+  width: 9rem;
+  height: 9rem;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--verde);
+  box-shadow: 0 0 0 4px rgba(0,151,57,0.15);
+}
+
+.card-voto-badge {
+  position: absolute;
+  top: -0.5rem;
+  right: -0.5rem;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  background: var(--verde);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.card-lock-overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+}
+
+.card-nome {
+  margin-top: 1rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--azul);
+}
+
+.card-partido {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--verde);
+  margin-top: 0.3rem;
+}
+
+.card-descricao {
+  margin-top: 0.8rem;
+  font-size: 0.85rem;
+  color: #666;
+  line-height: 1.5;
+}
+
+.card-btn-votar {
+  margin-top: 1.2rem;
+  width: 100%;
+  padding: 0.9rem;
+  border-radius: 9999px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: white;
+  background: var(--verde);
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.card-btn-votar:hover:not(:disabled) {
+  transform: scale(1.02);
+  background: var(--verde-claro);
+}
+
+.card-btn-votar:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.card-btn-votar:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.card-btn-votar.votado-btn {
+  background: #28a745;
+}
+
+.card-btn-votar.encerrado-btn {
+  background: var(--vermelho);
+}
+
+.card-btn-votar.loading {
+  background: #f59e0b;
+  animation: pulse 1s infinite;
+}
+
+/* ===== RESULTADO ===== */
+.resultado-section {
+  width: 95%;
+  max-width: 1200px;
+  margin: 0 auto 3rem;
+  background: white;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+}
+
+.resultado-header {
+  padding: 1.5rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  background: linear-gradient(90deg, var(--azul), var(--azul-medio));
+  transition: background 0.3s;
+}
+
+.resultado-header.encerrada {
+  background: linear-gradient(90deg, #1a1a2e, #16213e);
+}
+
+.resultado-header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.resultado-icon {
+  font-size: 1.5rem;
+}
+
+.resultado-header h2 {
+  color: white;
+  font-size: 1.5rem;
+  font-weight: 900;
+}
+
+@media (min-width: 768px) {
+  .resultado-header h2 { font-size: 1.8rem; }
+}
+
+.cronometro-resultado {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 9999px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--verde);
+}
+
+.resultado-subtitulo {
+  padding: 0 2rem;
+  padding-top: 0.5rem;
+  color: #999;
+  font-size: 0.85rem;
+}
+
+/* Barras */
+.barras-container {
+  padding: 2rem;
+}
+
+.barra-item {
+  margin-bottom: 1.2rem;
+}
+
+.barra-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.4rem;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.barra-nome {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--azul);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.barra-lider-tag {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: var(--amarelo);
+  color: black;
+}
+
+.barra-votos {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #666;
+  font-family: monospace;
+}
+
+.barra-votos.lider-votos {
+  color: var(--verde);
+}
+
+.barra-track {
+  width: 100%;
+  height: 1.75rem;
+  background: #f0f0f0;
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.barra-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, var(--verde), var(--verde-claro));
+  transition: width 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+  min-width: 0;
+}
+
+.barra-fill.vazia {
+  opacity: 0.3;
+}
+
+/* Líder */
+.lider-painel {
+  padding: 1.5rem 2rem;
+  border-top: 1px solid rgba(0,39,118,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+}
+
+.lider-trofeu {
+  font-size: 1.8rem;
+}
+
+.lider-texto {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--azul);
+  text-align: center;
+}
+
+.lider-texto .lider-nome {
+  color: var(--verde);
+}
+
+.lider-texto .lider-detalhe {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: #666;
+  margin-top: 0.3rem;
+}
+
+/* Controles */
+.controles {
+  padding: 0 2rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.controle-btn {
+  padding: 0.4rem 1rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  color: #666;
+  background: transparent;
+  border: 1px solid #ddd;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.controle-btn:hover {
+  color: var(--azul);
+  border-color: var(--azul);
+}
+
+.controle-encerrar {
+  color: var(--vermelho);
+  border-color: #fecaca;
+}
+
+.controle-encerrar:hover {
+  color: #b91c1c;
+  border-color: var(--vermelho);
+}
+
+/* ===== BOTÃO COMPARTILHAR ===== */
+.btn-compartilhar {
+  padding: 0.75rem 2rem;
+  border-radius: 9999px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--azul);
+  background: rgba(255,255,255,0.9);
+  border: 2px solid rgba(255,255,255,0.4);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-compartilhar:hover {
+  background: white;
+  color: var(--verde);
+}
+
+.btn-compartilhar:active {
+  transform: scale(0.97);
+}
+
+.controle-compartilhar {
+  color: var(--verde) !important;
+  border-color: rgba(0,151,57,0.3) !important;
+}
+
+.controle-compartilhar:hover {
+  color: var(--verde-claro) !important;
+  border-color: var(--verde) !important;
+}
+
+/* ===== HISTÓRICO DE VOTOS ===== */
+.historico-container {
+  padding: 1.5rem 2rem;
+  border-top: 1px solid rgba(0,39,118,0.08);
+}
+
+.historico-titulo {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--azul);
+  margin-bottom: 0.8rem;
+}
+
+.historico-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.historico-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.8rem;
+  border-radius: 0.5rem;
+  background: rgba(0,151,57,0.05);
+  font-size: 0.85rem;
+}
+
+.historico-nome {
+  font-weight: 600;
+  color: var(--verde);
+}
+
+.historico-hora {
+  font-family: monospace;
+  color: #999;
+}
+
+.historico-vazio {
+  color: #999;
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  text-align: center;
+  padding: 1.5rem;
+  background: var(--azul);
+  color: white;
+  font-size: 0.85rem;
+}
+
+/* ===== TOAST NOTIFICATION ===== */
+.toast-container {
+  position: fixed;
+  top: 5rem;
+  right: 1rem;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.toast {
+  padding: 0.8rem 1.2rem;
+  border-radius: 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: white;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  animation: toastIn 0.4s ease-out;
+  max-width: 350px;
+}
+
+.toast.sucesso { background: #28a745; }
+.toast.erro { background: var(--vermelho); }
+.toast.info { background: var(--azul); }
+.toast.alerta { background: #f59e0b; color: #333; }
+
+.toast.saindo {
+  animation: toastOut 0.3s ease-in forwards;
+}
+
+/* ===== ANIMAÇÕES ===== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInScale {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(100px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes toastOut {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 0; transform: translateX(100px); }
+}
